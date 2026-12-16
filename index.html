@@ -1,88 +1,447 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Mayank Surati — Software Engineer exploring diamond sales, jewellery marketing and AI-powered visual content.">
-<title>Mayank Surati | KIRA Diamond & AI Marketing Portfolio</title>
+<title>Mayank Surati | Laravel Developer</title>
 <style>
-:root{--ink:#111;--gold:#c7a46a;--ivory:#f7f5f0;--muted:#aaa49a;--line:rgba(199,164,106,.25)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--ivory);font-family:Inter,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1160px,90%);margin:auto}.eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:700}.gold{color:var(--gold)}.serif{font-family:Georgia,'Times New Roman',serif;font-weight:400}.nav{position:sticky;top:0;z-index:10;background:rgba(17,17,17,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.navin{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:Georgia,serif;font-size:1.65rem;letter-spacing:.2em}.brand small{display:block;font: .52rem Arial;letter-spacing:.28em;color:var(--gold);text-align:center;margin-top:-3px}.links{display:flex;gap:25px;font-size:.78rem;color:#d8d2c8}.links a:hover{color:var(--gold)}.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 12px}
-.hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:76px 0 88px}.hero h1{font:clamp(3.5rem,7vw,6.8rem)/.98 Georgia,serif;margin:22px 0}.hero p{max-width:500px;color:#bdb7ad;font-size:1rem}.actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}.btn{display:inline-block;padding:13px 21px;border:1px solid var(--gold);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;transition:.2s}.btn.primary{background:var(--gold);color:#17130e}.btn:hover{transform:translateY(-2px);background:#dfc18e;color:#17130e}.hero-art{min-height:510px;position:relative;display:grid;place-items:center;background:#111 url("kira_solitaire_concept.png") center 48%/cover no-repeat;border:1px solid var(--line);overflow:hidden}.hero-art:before{content:"";position:absolute;width:70%;aspect-ratio:1;border:1px solid rgba(199,164,106,.25);border-radius:50%;box-shadow:0 0 80px #c7a46a18,inset 0 0 80px #c7a46a12}.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 35%,#c7a46a0b 50%,transparent 65%)}.gem{font-size:9rem;filter:drop-shadow(0 12px 30px #d7c4a0);z-index:1;color:#eee}.hero-caption{position:absolute;bottom:24px;left:26px;right:26px;display:flex;justify-content:space-between;color:#c9b99d;font-size:.65rem;letter-spacing:.16em;text-transform:uppercase}
-.notice{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;text-align:center;color:#d6c7ad;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;background:#171511}
-section{padding:100px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}.section-head h2{font:clamp(2.4rem,4vw,4rem)/1.05 Georgia,serif;margin:10px 0 0}.section-head p{max-width:390px;color:#aaa49a;font-size:.88rem;margin:0}.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}.about h2{font:clamp(2.6rem,4vw,4.2rem)/1.1 Georgia,serif;margin:12px 0}.about-copy{color:#bcb6ac}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:35px}.stat{border-top:1px solid var(--line);padding-top:15px}.stat strong{display:block;color:var(--gold);font:2rem Georgia,serif}.stat span{font-size:.68rem;color:#aaa49a;text-transform:uppercase;letter-spacing:.1em}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tile{background:#191816;border:1px solid var(--line);min-width:0}.tile-img{height:300px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#4c4030,#191816 65%);overflow:hidden}.tile-img img{width:100%;height:100%;object-fit:cover;display:none}.tile-img.has-image img{display:block}.tile-img.has-image .placeholder{display:none}.placeholder{font-size:4rem;color:#d9d3c8;opacity:.8}.upload{position:absolute;right:12px;bottom:12px;background:#111d;color:#f4e6cb;border:1px solid #c7a46a88;padding:7px 10px;font-size:.62rem;cursor:pointer;letter-spacing:.08em;text-transform:uppercase}.tile-info{padding:17px 18px 20px}.tile-info h3{font:1.35rem Georgia,serif;margin:0 0 4px}.tile-info p{font-size:.74rem;color:#aaa49a;margin:0}.tag{display:inline-block;color:var(--gold);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;margin-top:12px}
-.video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.video-card{min-height:245px;border:1px solid var(--line);background:linear-gradient(145deg,#3c3022,#171513 65%);padding:22px;display:flex;flex-direction:column;justify-content:space-between}.play{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold)}.video-card h3{font:1.4rem Georgia,serif;margin:0}.video-card p{font-size:.72rem;color:#b8b0a4;margin:5px 0 0}
-.process{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.step{border-top:1px solid var(--gold);padding-top:18px}.step b{font:2rem Georgia,serif;color:var(--gold)}.step h3{font:1.25rem Georgia,serif;margin:12px 0 5px}.step p{font-size:.78rem;color:#aaa49a}
-.profile{background:var(--ivory);color:#171511}.profile .eyebrow{color:#8d6d3c}.profile .section-head p{color:#6f6a61}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}.profile h2{font:clamp(2.5rem,4vw,4rem)/1.05 Georgia,serif;margin:12px 0}.profile p{color:#625e57}.skill-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.skill-list span{border:1px solid #c9b99d;padding:8px 12px;font-size:.72rem;color:#514638}.contact{padding:85px 0;text-align:center}.contact h2{font:clamp(2.7rem,5vw,5rem) Georgia,serif;margin:15px 0}.contact p{color:#aaa49a}.footer{border-top:1px solid var(--line);padding:22px 0;color:#8d877e;font-size:.68rem}.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#171614;padding:20px 5%;flex-direction:column}.links.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:390px}.about,.profile-grid{grid-template-columns:1fr;gap:30px}.grid{grid-template-columns:repeat(2,1fr)}.video-grid,.process{grid-template-columns:repeat(2,1fr)}section{padding:75px 0}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.tile-img{height:330px}.video-grid,.process{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:16px}.stats{gap:8px}.stat strong{font-size:1.5rem}.hero h1{font-size:3.6rem}}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-.profile-details{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:25px}
-.detail-box{border:1px solid var(--line);padding:18px;background:#191816}
-.detail-box h3{font:1.25rem Georgia,serif;color:var(--gold);margin:0 0 10px}
-.detail-box p,.detail-box li{font-size:.78rem;color:#bcb6ac}
-.detail-box ul{padding-left:18px;margin:8px 0}
-.timeline{border-left:1px solid var(--gold);padding-left:20px;margin:12px 0 0}
-.timeline-item{position:relative;margin:0 0 18px}
-.timeline-item:before{content:"";position:absolute;width:8px;height:8px;background:var(--gold);border-radius:50%;left:-25px;top:7px}
-.timeline-item h4{margin:0;color:#f4e6cb;font-size:.88rem}
-.timeline-item p{margin:4px 0 0;font-size:.75rem;color:#aaa49a}
-.reel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.reel{height:300px;position:relative;overflow:hidden;border:1px solid var(--line);background:#171513}
-.reel img{width:100%;height:100%;object-fit:cover;opacity:.82;animation:slowZoom 9s ease-in-out infinite alternate}
-.reel:nth-child(2) img{animation-delay:-3s}.reel:nth-child(3) img{animation-delay:-6s}
-.reel:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080706dd,transparent 60%)}
-.reel-label{position:absolute;z-index:1;bottom:16px;left:16px;right:16px}
-.reel-label strong{display:block;font:1.2rem Georgia,serif}.reel-label span{font-size:.65rem;color:#d5c5a7;letter-spacing:.1em;text-transform:uppercase}
-@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
-@media(max-width:800px){.profile-details,.reel-grid{grid-template-columns:1fr}.reel{height:350px}}
+:root {
+  --bg:#080d19;
+  --card:#111a2b;
+  --text:#f4f6ff;
+  --muted:#a0aec4;
+  --purple:#947cff;
+  --cyan:#50d9e8;
+  --border:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:radial-gradient(circle at 80% 10%,#17243c,transparent 30%),var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:.3s;
+}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1150px;margin:auto}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,13,25,.9);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+nav{height:75px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:24px;font-weight:800}
+.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:28px;list-style:none}
+.navlinks a{font-size:14px;color:var(--muted)}
+.navlinks a:hover{color:var(--cyan)}
+.menu{display:none}
+.theme{
+  padding:10px 13px;border:1px solid var(--border);
+  border-radius:10px;background:var(--card);color:var(--text);cursor:pointer
+}
+.hero{
+  min-height:680px;display:grid;
+  grid-template-columns:1.3fr .7fr;
+  align-items:center;gap:50px;
+}
+.status{
+  display:inline-block;padding:7px 15px;
+  border:1px solid #315c54;border-radius:30px;
+  color:#69e8b2;background:#102b27;font-size:13px;
+}
+.hero h1{
+  font-size:clamp(45px,6vw,76px);
+  line-height:1.1;letter-spacing:-3px;margin:25px 0;
+}
+.gradient{
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  -webkit-background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);font-size:17px;max-width:650px}
+.buttons{display:flex;gap:15px;margin-top:30px;flex-wrap:wrap}
+.btn{
+  padding:13px 22px;border-radius:12px;
+  font-weight:700;font-size:14px;display:inline-block;
+  transition:.3s
+}
+.primary{background:linear-gradient(110deg,var(--purple),var(--cyan));color:#08101a}
+.secondary{border:1px solid var(--border)}
+.btn:hover{transform:translateY(-4px)}
+.avatar-area{display:flex;justify-content:center;position:relative}
+.avatar{
+  width:280px;height:340px;border-radius:150px 150px 25px 25px;
+  background:linear-gradient(145deg,#283653,#111b30);
+  border:1px solid var(--border);
+  display:flex;justify-content:center;align-items:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 0 100px #806cff30;
+  animation:float 5s infinite ease-in-out;
+}
+.avatar .face{
+  width:145px;height:155px;border-radius:50%;
+  background:linear-gradient(140deg,#e8c3a9,#a97869);
+  position:absolute;top:65px;
+}
+.avatar .body{
+  width:230px;height:160px;border-radius:100px 100px 0 0;
+  background:linear-gradient(130deg,#7885bd,#303d60);
+  position:absolute;bottom:-50px;
+}
+.avatar span{
+  position:absolute;bottom:18px;z-index:2;
+  font-size:10px;letter-spacing:2px;color:white;
+}
+.float{
+  position:absolute;padding:13px 17px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;font-size:12px;
+  box-shadow:0 10px 35px #0005;
+}
+.f1{right:-20px;top:50px}
+.f2{left:-20px;bottom:50px}
+@keyframes float{50%{transform:translateY(-15px)}}
 
+section{padding:90px 0}
+.heading{margin-bottom:35px}
+.heading small{color:var(--cyan);letter-spacing:3px;font-weight:700}
+.heading h2{font-size:38px;letter-spacing:-1.5px;margin-top:8px}
+.heading p{color:var(--muted);margin-top:10px}
+.grid{display:grid;gap:20px}
+.about-grid{grid-template-columns:1.2fr .8fr}
+.card{
+  background:linear-gradient(140deg,#17243a,#101827);
+  border:1px solid var(--border);
+  border-radius:20px;padding:27px;
+}
+.card p{color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:20px;background:#ffffff08;border:1px solid var(--border);border-radius:15px}
+.stat strong{font-size:29px;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.skills{grid-template-columns:repeat(4,1fr)}
+.skill{transition:.3s}
+.skill:hover,.project:hover{transform:translateY(-6px);border-color:var(--purple)}
+.skill .icon{font-size:28px}
+.skill h3{font-size:16px;margin:10px 0}
+.skill p{font-size:13px}
+.projects{grid-template-columns:repeat(3,1fr)}
+.project h3{margin:15px 0 8px;font-size:19px}
+.project p{font-size:13px}
+.tag{
+  display:inline-block;color:#c2b8ff;
+  background:#947cff20;border-radius:20px;
+  padding:5px 10px;font-size:11px
+}
+.project small{display:block;color:var(--cyan);margin-top:20px}
+.timeline{border-left:2px solid #7565cf;padding-left:25px;margin-left:8px}
+.timeline-item{position:relative;padding-bottom:30px}
+.timeline-item:before{
+  content:"";position:absolute;left:-32px;top:8px;
+  width:11px;height:11px;background:var(--cyan);border-radius:50%;
+}
+.timeline-item h3{font-size:18px}
+.timeline-item small{color:var(--cyan)}
+.timeline-item p{color:var(--muted);font-size:14px;margin-top:8px}
+.contact{
+  background:linear-gradient(120deg,#222044,#102c3c);
+  padding:50px;border-radius:25px;
+  display:flex;justify-content:space-between;align-items:center;gap:25px;
+}
+.contact h2{font-size:38px;line-height:1.2;margin:10px 0}
+.contact p{color:#b8c1d5}
+.contact-info a{display:block;margin:12px 0;color:var(--cyan)}
+footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
+
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+body.light{
+  --bg:#f2f5fc;--card:#fff;--text:#172033;
+  --muted:#617087;--border:rgba(0,0,0,.12);
+}
+body.light header{background:#f2f5fceF}
+body.light .card{background:#fff}
+body.light .contact{background:linear-gradient(120deg,#e4e0ff,#d9f5f8)}
+body.light .contact p{color:#46536a}
+
+@media(max-width:850px){
+  .hero{grid-template-columns:1fr;padding:80px 0;gap:65px}
+  .avatar-area{min-height:350px}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .projects{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .navlinks{
+    display:none;position:absolute;top:75px;left:0;
+    width:100%;background:var(--card);padding:25px;
+    flex-direction:column;
+  }
+  .navlinks.open{display:flex}
+  .menu{display:block;background:var(--card);color:var(--text);border:1px solid var(--border);padding:9px}
+  .hero h1{font-size:48px;letter-spacing:-2px}
+  .skills,.projects{grid-template-columns:1fr 1fr}
+  .contact{padding:28px;display:block}
+  .contact-info{margin-top:25px}
+  .heading h2{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap navin"><a class="brand" href="#home">KIRA<small>THE ART OF BRILLIANCE</small></a><nav class="links" id="links"><a href="#story">STORY</a><a href="#collections">COLLECTIONS</a><a href="#films">AI FILMS</a><a href="#process">PROCESS</a><a href="#career">EXPERIENCE</a><a href="#profile">CREATOR</a><a href="#contact">CONTACT</a></nav><button class="menu" onclick="document.getElementById('links').classList.toggle('open')">MENU</button></div></header>
-<main id="home">
-<div class="wrap hero"><div><div class="eyebrow">AI-POWERED DIAMOND & JEWELLERY CONCEPT</div><h1 class="serif">The art of<br><span class="gold">brilliance.</span></h1><p>A luxury visual-marketing concept exploring diamond jewellery through premium product imagery, cinematic storytelling and digital presentation.</p><div class="actions"><a class="btn primary" href="#collections">Explore concepts</a><a class="btn" href="#profile">Meet the creator</a></div></div><div class="hero-art"><div class="gem" style="opacity:0">✧</div><div class="hero-caption"><span>KIRA / CONCEPT 001</span><span>Crafted to captivate</span></div></div></div>
-<div class="notice">Independent AI concept portfolio · Not actual KIRA inventory · Not company-approved product imagery or specifications</div>
-<section id="story"><div class="wrap about"><div><div class="eyebrow">01 / THE CONCEPT</div><h2>Where precision meets <span class="gold">imagination.</span></h2></div><div class="about-copy"><p>KIRA is presented here as a fictional luxury diamond brand concept created to demonstrate how AI-assisted visual content can support jewellery marketing, digital catalogues and international-facing brand communication.</p><p>The creative direction pairs dark editorial backgrounds, restrained champagne-gold accents and clean product-focused layouts. Every visual in this portfolio is a concept study—not a representation of verified company stock, grading, origin or certification.</p><div class="stats"><div class="stat"><strong>01</strong><span>Brand concept</span></div><div class="stat"><strong>AI</strong><span>Visual workflow</span></div><div class="stat"><strong>360°</strong><span>Digital showcase</span></div></div></div></div></section>
-<section id="collections"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / VISUAL COLLECTION</div><h2>Designed to <span class="gold">dazzle.</span></h2></div><p>Sample AI-generated creative directions. Use the “Add image” controls to insert your own portfolio renders before presenting.</p></div><div class="grid" id="gallery">
-<article class="tile"><div class="tile-img has-image"><img src="kira_solitaire_concept.png" alt="AI-generated fictional solitaire ring concept"><div class="placeholder">◇</div><label class="upload">Add image<input hidden type="file" accept="image/*" onchange="loadImage(this)"></label></div><div class="tile-info"><h3>Solitaire Collection</h3><p>Classic silhouettes with a refined editorial finish.</p><span class="tag">AI CONCEPT / RINGS</span></div></article>
-<article class="tile"><div class="tile-img"><img alt="AI concept earrings visual"><div class="placeholder">✧</div><label class="upload">Add image<input hidden type="file" accept="image/*" onchange="loadImage(this)"></label></div><div class="tile-info"><h3>Éclat Earrings</h3><p>Elegant product storytelling for occasion wear.</p><span class="tag">AI CONCEPT / EARRINGS</span></div></article>
-<article class="tile"><div class="tile-img"><img alt="AI concept necklace visual"><div class="placeholder">⌁</div><label class="upload">Add image<input hidden type="file" accept="image/*" onchange="loadImage(this)"></label></div><div class="tile-info"><h3>Radiance Necklace</h3><p>Minimal luxury with a focus on form and light.</p><span class="tag">AI CONCEPT / NECKLACE</span></div></article>
-<article class="tile"><div class="tile-img"><img alt="AI concept bracelet visual"><div class="placeholder">∞</div><label class="upload">Add image<input hidden type="file" accept="image/*" onchange="loadImage(this)"></label></div><div class="tile-info"><h3>Timeless Bracelet</h3><p>A clean campaign direction for fine jewellery.</p><span class="tag">AI CONCEPT / BRACELET</span></div></article>
-<article class="tile"><div class="tile-img"><img alt="AI loose diamond concept visual"><div class="placeholder">✥</div><label class="upload">Add image<input hidden type="file" accept="image/*" onchange="loadImage(this)"></label></div><div class="tile-info"><h3>Loose Diamond Study</h3><p>Macro-inspired imagery for a premium showcase.</p><span class="tag">AI CONCEPT / LOOSE DIAMOND</span></div></article>
-<article class="tile"><div class="tile-img"><img alt="AI luxury campaign concept visual"><div class="placeholder">✦</div><label class="upload">Add image<input hidden type="file" accept="image/*" onchange="loadImage(this)"></label></div><div class="tile-info"><h3>Luxury Campaign</h3><p>Art direction for social and digital campaigns.</p><span class="tag">AI CONCEPT / CAMPAIGN</span></div></article>
-</div></div></section>
-<section id="films"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / MOTION & STORY</div><h2>Brilliance in <span class="gold">motion.</span></h2></div><p>Storyboard concepts for short-form product films. Add your final MP4 links or embedded videos when ready.</p></div><div class="video-grid"><div class="video-card"><div class="play">▶</div><div><h3>The Reveal</h3><p>Slow cinematic reveal · 10 sec · 9:16</p></div></div><div class="video-card"><div class="play">▶</div><div><h3>Light & Detail</h3><p>Macro detail sequence · 10 sec · 9:16</p></div></div><div class="video-card"><div class="play">▶</div><div><h3>Everyday Elegance</h3><p>Wearable luxury story · 10 sec · 9:16</p></div></div><div class="video-card"><div class="play">▶</div><div><h3>Campaign Moment</h3><p>Brand mood film · 10 sec · 9:16</p></div></div></div></div></section>
-<section id="process"><div class="wrap"><div class="section-head"><div><div class="eyebrow">04 / CREATIVE WORKFLOW</div><h2>From brief to <span class="gold">brand story.</span></h2></div><p>A practical workflow that combines creative tools with a software-engineering mindset.</p></div><div class="process"><div class="step"><b>01</b><h3>Understand</h3><p>Identify audience, product purpose, visual direction and approved product details.</p></div><div class="step"><b>02</b><h3>Create</h3><p>Develop image concepts using AI tools and carefully written prompts.</p></div><div class="step"><b>03</b><h3>Animate</h3><p>Turn selected stills into short image-to-video marketing concepts.</p></div><div class="step"><b>04</b><h3>Present</h3><p>Organise assets into a digital catalogue and responsive portfolio experience.</p></div></div></div></section>
 
-<section id="career"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">05 / PROFESSIONAL BACKGROUND</div><h2>Experience & <span class="gold">education.</span></h2></div><p>A combination of software engineering experience, integration support and growing creative skills.</p></div>
-<div class="profile-details">
-<div class="detail-box"><h3>Professional Experience</h3>
-<div class="timeline">
-<div class="timeline-item"><h4>Software Engineer / Laravel PHP Developer</h4><p>5+ years of professional software development experience</p><ul><li>PHP, Laravel, MySQL and REST API development.</li><li>Delivery platform and data warehouse integrations, including Foodics and Deliverect.</li><li>Application support, issue investigation, bug fixes and reporting.</li><li>Database optimisation, query performance and scalable application development.</li></ul></div>
-<div class="timeline-item"><h4>Support Engineering & Client Coordination</h4><p>Product-based fintech environment</p><ul><li>Handled client-reported issues, troubleshooting and production support.</li><li>Worked with monitoring alerts, integration issues and cross-team resolution.</li></ul></div>
-</div></div>
-<div class="detail-box"><h3>Education & Technical Skills</h3>
-<p><strong style="color:#f4e6cb">B.Tech — Information Technology</strong><br>2018</p>
-<p><strong style="color:#f4e6cb">Core skills</strong></p><ul><li>PHP, Laravel, MySQL, REST APIs</li><li>JavaScript, jQuery, AJAX, Bootstrap, HTML, CSS</li><li>Git / GitHub, API integrations, debugging and support</li></ul>
-<p><strong style="color:#f4e6cb">Currently learning</strong></p><ul><li>ReactJS and modern frontend development</li><li>ChatGPT, Claude, Gemini and AI-assisted workflows</li><li>Nano Banana, Kling AI, image/video concepts and digital catalogues</li></ul></div>
-</div></div></section>
-<section id="reels"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">06 / JEWELLERY MOTION PREVIEWS</div><h2>Luxury in <span class="gold">motion.</span></h2></div><p>Short animated visual previews created from the AI concept image. These are motion-style website previews, not exported MP4 video files.</p></div>
-<div class="reel-grid">
-<div class="reel"><img src="kira_solitaire_concept.png" alt="AI concept solitaire ring"><div class="reel-label"><strong>The Solitaire Reveal</strong><span>Slow cinematic zoom · concept</span></div></div>
-<div class="reel"><img src="kira_solitaire_concept.png" alt="AI concept diamond macro detail"><div class="reel-label"><strong>Diamond Details</strong><span>Macro-inspired visual · concept</span></div></div>
-<div class="reel"><img src="kira_solitaire_concept.png" alt="AI concept luxury jewellery campaign"><div class="reel-label"><strong>Golden Campaign</strong><span>Luxury product mood · concept</span></div></div>
-</div></div></section>
+<header>
+ <nav class="container">
+  <a class="logo" href="#home">MAYANK<span>.</span></a>
+  <ul class="navlinks" id="navlinks">
+   <li><a href="#about">About</a></li>
+   <li><a href="#skills">Skills</a></li>
+   <li><a href="#experience">Experience</a></li>
+   <li><a href="#projects">Projects</a></li>
+   <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:10px">
+   <button class="theme" id="theme">☼</button>
+   <button class="menu" id="menu">☰</button>
+  </div>
+ </nav>
+</header>
 
-<section class="profile" id="profile"><div class="wrap profile-grid"><div><div class="eyebrow">07 / ABOUT THE CREATOR</div><h2>Mayank<br>Surati<span class="gold">.</span></h2><p>Software Engineer | Exploring AI Visual Marketing</p></div><div><p>I bring 5+ years of software-engineering experience, primarily in PHP, Laravel, MySQL and web application development. My work has included REST APIs, delivery and data-warehouse integrations, production support, reporting and client issue resolution. I am now expanding into ReactJS and AI-assisted creative workflows, with an interest in combining technology, visual storytelling and client communication.</p><p>I completed a B.Tech in Information Technology in 2018. This portfolio is a self-initiated concept project to demonstrate my learning, creative thinking and ability to build a polished digital presentation. I am a beginner in the diamond industry and am actively learning its products, terminology and business workflows.</p><div class="skill-list"><span>PHP / Laravel</span><span>MySQL</span><span>ReactJS — Learning</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Nano Banana</span><span>Kling AI</span><span>Digital Catalogue</span><span>Client Communication</span></div></div></div></section>
-<section class="contact" id="contact"><div class="wrap"><div class="eyebrow">08 / THANK YOU</div><h2>Let's create something <span class="gold">remarkable.</span></h2><p>Mayank Surati · AI Visual Marketing & Technology Portfolio</p><a class="btn primary" href="mailto:your-email@example.com">Contact me</a><p style="font-size:.65rem;margin-top:18px">Replace this placeholder email with your professional email before sharing.</p></div></section>
+<main>
+<div class="container hero" id="home">
+ <div>
+  <span class="status">● Available for opportunities</span>
+  <h1>Hello, I'm<br><span class="gradient">Mayank Surati</span></h1>
+  <p>
+   PHP Laravel Developer & Software Engineer with 5+ years
+   of experience building scalable web applications,
+   REST APIs, third-party integrations and business solutions.
+  </p>
+  <div class="buttons">
+   <a href="#projects" class="btn primary">Explore My Work ↗</a>
+   <a href="#contact" class="btn secondary">Contact Me</a>
+  </div>
+ </div>
+ <div class="avatar-area">
+  <div class="avatar">
+   <div class="face"></div>
+   <div class="body"></div>
+   <span>SOFTWARE ENGINEER</span>
+  </div>
+  <div class="float f1">⚡ <b>Laravel Expert</b></div>
+  <div class="float f2">⌘ <b>API Developer</b></div>
+ </div>
+</div>
+
+<section id="about">
+ <div class="container">
+  <div class="heading reveal">
+   <small>ABOUT ME</small>
+   <h2>Building solutions that matter.</h2>
+   <p>Passionate about technology, problem-solving and continuous learning.</p>
+  </div>
+  <div class="grid about-grid">
+   <div class="card reveal">
+    <p>
+     I am a Software Engineer specializing in PHP and Laravel
+     application development. My experience includes REST API
+     development, database optimization, delivery integrations,
+     production support and business workflow implementation.
+     <br><br>
+     I enjoy writing clean, maintainable code and solving
+     challenging technical problems. Currently, I am learning
+     ReactJS and exploring AI-powered development tools.
+    </p>
+   </div>
+   <div class="stats reveal">
+    <div class="stat"><strong>5+</strong><span>Years Experience</span></div>
+    <div class="stat"><strong>API</strong><span>Development</span></div>
+    <div class="stat"><strong>2018</strong><span>B.Tech IT</span></div>
+    <div class="stat"><strong>∞</strong><span>Learning Mindset</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="container">
+  <div class="heading reveal">
+   <small>MY EXPERTISE</small>
+   <h2>Technical Skills</h2>
+   <p>Technologies and tools I use in software development.</p>
+  </div>
+  <div class="grid skills">
+   <div class="card skill reveal"><div class="icon">🐘</div><h3>PHP & Laravel</h3><p>Backend development, MVC, services, queues and events.</p></div>
+   <div class="card skill reveal"><div class="icon">🗄️</div><h3>MySQL</h3><p>Database design, queries and optimization.</p></div>
+   <div class="card skill reveal"><div class="icon">🔌</div><h3>REST API</h3><p>API development and third-party integrations.</p></div>
+   <div class="card skill reveal"><div class="icon">🌐</div><h3>Frontend</h3><p>HTML, CSS, Bootstrap, JavaScript and jQuery.</p></div>
+   <div class="card skill reveal"><div class="icon">🔗</div><h3>Integrations</h3><p>Webhooks, delivery platforms and data workflows.</p></div>
+   <div class="card skill reveal"><div class="icon">⚙️</div><h3>Tools</h3><p>Git, GitHub, debugging and monitoring.</p></div>
+   <div class="card skill reveal"><div class="icon">⚛️</div><h3>ReactJS</h3><p>Currently learning modern frontend development.</p></div>
+   <div class="card skill reveal"><div class="icon">✨</div><h3>AI Tools</h3><p>AI-assisted coding and creative workflows.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="experience">
+ <div class="container">
+  <div class="heading reveal">
+   <small>MY JOURNEY</small>
+   <h2>Professional Experience</h2>
+  </div>
+  <div class="card reveal">
+   <div class="timeline">
+    <div class="timeline-item">
+     <h3>Software Engineer / Laravel Developer</h3>
+     <small>5+ Years Experience</small>
+     <p>Developed and maintained PHP Laravel applications,
+     REST APIs, database structures and integrations.
+     Worked on product development and scalable application workflows.</p>
+    </div>
+    <div class="timeline-item">
+     <h3>Support Engineering</h3>
+     <small>Production Support & Client Communication</small>
+     <p>Investigated client issues, resolved bugs,
+     developed reports, monitored application behaviour
+     and improved production reliability.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="container">
+  <div class="heading reveal">
+   <small>PORTFOLIO</small>
+   <h2>Selected Projects</h2>
+   <p>Some project areas I have contributed to.</p>
+  </div>
+  <div class="grid projects">
+   <div class="card project reveal">
+    <span class="tag">POS Integration</span>
+    <h3>Foodics POS Integration</h3>
+    <p>Order integration, authorization, webhooks,
+    status handling and rounding calculations.</p>
+    <small>Laravel · REST API · Webhooks</small>
+   </div>
+   <div class="card project reveal">
+    <span class="tag">Delivery Integration</span>
+    <h3>Deliverect</h3>
+    <p>Delivery platform integration and order
+    workflow connectivity.</p>
+    <small>API · Integration</small>
+   </div>
+   <div class="card project reveal">
+    <span class="tag">Pet Services</span>
+    <h3>Zuepet</h3>
+    <p>Pet food marketplace, grooming, daycare,
+    parks and appointment scheduling.</p>
+    <small>PHP · Laravel · MySQL</small>
+   </div>
+   <div class="card project reveal">
+    <span class="tag">Healthcare</span>
+    <h3>Doctor Appointment System</h3>
+    <p>Doctor slots, queues, booking notes,
+    notifications and appointment management.</p>
+    <small>Laravel · MySQL</small>
+   </div>
+   <div class="card project reveal">
+    <span class="tag">Bidding Platform</span>
+    <h3>Online Bidding System</h3>
+    <p>Bid management and highest-bidder
+    selection after bidding deadlines.</p>
+    <small>PHP · Business Logic</small>
+   </div>
+   <div class="card project reveal">
+    <span class="tag">Product Applications</span>
+    <h3>Verdi · Wiyak · Allowmena</h3>
+    <p>Product development, integrations,
+    maintenance and support improvements.</p>
+    <small>Laravel · MySQL</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="education">
+ <div class="container">
+  <div class="heading reveal">
+   <small>EDUCATION</small>
+   <h2>Academic Background</h2>
+  </div>
+  <div class="card reveal">
+   <h3>Bachelor of Technology – Information Technology</h3>
+   <p>Graduation Year: 2018</p>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="contact reveal">
+   <div>
+    <small style="color:#62dbea">LET'S CONNECT</small>
+    <h2>Let's build<br>something great.</h2>
+    <p>Interested in Laravel development and exciting software opportunities.</p>
+   </div>
+   <div class="contact-info">
+    <!-- Replace these details with your real contact information -->
+    <a href="mailto:your.email@example.com">✉ your.email@example.com</a>
+    <a href="https://www.linkedin.com/" target="_blank">↗ LinkedIn Profile</a>
+    <a href="https://github.com/" target="_blank">↗ GitHub Profile</a>
+    <span>📍 Surat, Gujarat, India</span>
+   </div>
+  </div>
+ </div>
+</section>
 </main>
-<footer class="footer"><div class="wrap"><span>© 2026 MAYANK SURATI · KIRA AI CONCEPT PORTFOLIO</span><span>All jewellery visuals are fictional AI concepts.</span></div></footer>
+
+<footer>
+ <div class="container">
+  © <span id="year"></span> Mayank Surati. All Rights Reserved.
+ </div>
+</footer>
+
 <script>
-function loadImage(input){const file=input.files&&input.files[0];if(!file)return;const img=input.closest('.tile-img').querySelector('img');img.src=URL.createObjectURL(file);input.closest('.tile-img').classList.add('has-image');}
+const menu=document.getElementById('menu');
+const nav=document.getElementById('navlinks');
+
+menu.addEventListener('click',()=>{
+ nav.classList.toggle('open');
+});
+
+nav.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>nav.classList.remove('open'));
+});
+
+document.getElementById('theme').addEventListener('click',()=>{
+ document.body.classList.toggle('light');
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+ observer.observe(el);
+});
 </script>
-</body></html>
+</body>
+</html>
