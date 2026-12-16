@@ -169,7 +169,31 @@ body.light header{background:#f2f5fceF}
 body.light .card{background:#fff}
 body.light .contact{background:linear-gradient(120deg,#e4e0ff,#d9f5f8)}
 body.light .contact p{color:#46536a}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
 
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(135deg, #947cff, #50d9e8);
+  box-shadow: 0 5px 20px #947cff45;
+  font-size: 15px;
+  letter-spacing: -1px;
+}
+
+.logo-text { color: var(--text); }
+.logo-text .dot { color: var(--cyan); }
 @media(max-width:850px){
   .hero{grid-template-columns:1fr;padding:80px 0;gap:65px}
   .avatar-area{min-height:350px}
@@ -201,7 +225,12 @@ body.light .contact p{color:#46536a}
 
 <header>
  <nav class="container">
-  <a class="logo" href="#home">MAYANK<span>.</span></a>
+  
+    <!-- <a class="logo" href="#home">MAYANK<span>.</span></a> -->
+    <a class="logo" href="#home">
+    <span class="logo-icon">MS</span>
+    <span class="logo-text">Mayank<span class="dot">.</span></span>
+    </a>
   <ul class="navlinks" id="navlinks">
    <li><a href="#about">About</a></li>
    <li><a href="#skills">Skills</a></li>
@@ -395,12 +424,18 @@ body.light .contact p{color:#46536a}
     <p>Interested in Laravel development and exciting software opportunities.</p>
    </div>
    <div class="contact-info">
-    <!-- Replace these details with your real contact information -->
-    <a href="mailto:your.email@example.com">✉ your.email@example.com</a>
-    <a href="https://www.linkedin.com/" target="_blank">↗ LinkedIn Profile</a>
-    <a href="https://github.com/" target="_blank">↗ GitHub Profile</a>
+    <a href="mailto:mayanksurati56@gmail.com">
+        ✉ mayanksurati56@gmail.com
+    </a>
+
+    <a href="https://www.linkedin.com/in/mayank-surati-5470a3145/"
+        target="_blank"
+        rel="noopener noreferrer">
+        ↗ LinkedIn Profile
+    </a>
+
     <span>📍 Surat, Gujarat, India</span>
-   </div>
+    </div>
   </div>
  </div>
 </section>
