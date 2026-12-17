@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="Mayank Surati, PHP Laravel Developer and Backend Software Engineer.">
+  <title>Mayank Surati — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #171923;
+      --paper: #f5f6fb;
+      --paper-2: #e9ebf4;
+      --acid: #43c6a0;
+      --orange: #ed9974;
+      --blue: #665cf4;
+      --accent-soft: rgba(102, 92, 244, .12);
+      --line: rgba(23, 25, 35, .14);
+      --muted: #6a6d7b;
+      --max: 1240px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      background:
+        radial-gradient(ellipse at 86% 9%, var(--accent-soft), transparent 25rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(calc(100% - 48px), var(--max)); margin-inline: auto; }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 74px;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+    }
+    .brand-monogram {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      transition: .35s;
+    }
+    .brand:hover .brand-monogram {
+      background: var(--ink);
+      color: var(--paper);
+      transform: rotate(-8deg);
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a {
+      position: relative;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -5px;
+      height: 2px;
+      background: var(--blue);
+      transition: .25s;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { right: 0; }
+    .nav-controls { display: flex; align-items: center; gap: 8px; }
+    .round-button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: .25s;
+    }
+    .round-button:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .menu-button { display: none; }
+
+    .hero {
+      min-height: 780px;
+      padding: 128px 0 74px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      align-items: end;
+      gap: 50px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-main { padding-bottom: 10px; }
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 34px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .availability i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--acid);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--acid) 18%, transparent);
+      animation: statusPulse 2s infinite;
+    }
+    @keyframes statusPulse {
+      50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--acid) 0%, transparent); }
+    }
+    .hero h1 {
+      max-width: 860px;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(76px, 10.2vw, 146px);
+      line-height: .78;
+      letter-spacing: -8px;
+      font-weight: 600;
+    }
+    .hero h1 .line-two {
+      display: block;
+      margin-left: 14%;
+      font-style: italic;
+      color: var(--blue);
+    }
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 28px;
+      align-items: end;
+      margin-top: 48px;
+    }
+    .hero-index {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .hero-copy {
+      max-width: 610px;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 10px; margin-top: 24px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 0 17px;
+      border: 1px solid var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      transition: .25s;
+    }
+    .button-primary { background: var(--ink); color: var(--paper); }
+    .button-primary:hover { background: var(--blue); color: #fff; border-color: var(--blue); transform: translateY(-3px); }
+    .button-secondary { background: transparent; }
+    .button-secondary:hover { background: var(--blue); border-color: var(--blue); color: #fff; transform: translateY(-3px); }
+
+    .hero-card {
+      height: 520px;
+      position: relative;
+      border: 1px solid var(--ink);
+      background:
+        radial-gradient(circle at 50% 42%, var(--accent-soft), transparent 52%),
+        var(--paper-2);
+      overflow: hidden;
+    }
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(127,127,127,.48);
+      border-radius: 50%;
+    }
+    .hero-card::before { width: 390px; height: 390px; left: 70px; top: 38px; }
+    .hero-card::after { width: 290px; height: 290px; left: 120px; top: 88px; }
+    .code-orbit {
+      position: absolute;
+      z-index: 3;
+      width: 330px;
+      height: 330px;
+      left: 44px;
+      top: 74px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(127,127,127,.72);
+      animation: slowSpin 18s linear infinite;
+    }
+    .code-orbit::before,
+    .code-orbit::after {
+      content: "{"; position: absolute;
+      width: 52px; height: 52px;
+      display: grid; place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--paper);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 18px;
+    }
+    .code-orbit::before { left: -25px; top: 138px; }
+    .code-orbit::after { content: "API"; right: -25px; top: 138px; font-size: 10px; }
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
+    .profile-mark {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      top: 50%;
+      width: 220px;
+      height: 220px;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Sora", sans-serif;
+      font-size: 94px;
+      line-height: 1;
+      box-shadow: 18px 18px 0 color-mix(in srgb, var(--blue) 25%, transparent);
+    }
+    .card-caption {
+      position: absolute;
+      z-index: 5;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    section { padding: 110px 0; border-bottom: 1px solid var(--line); }
+    .section-head {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      align-items: start;
+      gap: 30px;
+      margin-bottom: 48px;
+    }
+    .section-no {
+      padding-top: 12px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--blue);
+    }
+    .section-head h2 {
+      max-width: 880px;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(56px, 7vw, 92px);
+      line-height: .92;
+      letter-spacing: -5px;
+      font-weight: 600;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 40px;
+      margin-left: 150px;
+    }
+    .about-text {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(28px, 3.2vw, 42px);
+      line-height: 1.18;
+      letter-spacing: -1.5px;
+    }
+    .about-aside { border-left: 1px solid var(--line); padding-left: 28px; }
+    .about-aside p { color: var(--muted); font-size: 14px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 28px; background: var(--line); border: 1px solid var(--line); }
+    .stat { min-height: 116px; padding: 18px; background: var(--paper); }
+    .stat strong { display: block; font-family: "Sora", sans-serif; font-size: 36px; line-height: 1; }
+    .stat span { display: block; margin-top: 10px; color: var(--muted); font-size: 11px; }
+
+    .skills-table { margin-left: 150px; border-top: 1px solid var(--ink); }
+    .skill-row {
+      min-height: 94px;
+      display: grid;
+      grid-template-columns: 80px 280px 1fr 50px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      transition: .28s;
+    }
+    .skill-row:hover {
+      padding-inline: 14px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .skill-row:hover p { color: var(--paper-2); }
+    .skill-id, .skill-row p { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 10px; }
+    .skill-row h3 { font-family: "Sora", sans-serif; font-size: 27px; }
+    .skill-arrow {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid currentColor; border-radius: 50%;
+      transition: .3s;
+    }
+    .skill-row:hover .skill-arrow { transform: rotate(45deg); background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+    .experience-layout { display: grid; grid-template-columns: 150px 1fr; gap: 0; }
+    .experience-label {
+      height: 150px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted);
+    }
+    .timeline { border-top: 1px solid var(--ink); }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 30px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline-date { font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--muted); }
+    .timeline-copy h3 { font-family: "Sora", sans-serif; font-size: 30px; line-height: 1.1; }
+    .timeline-copy p { max-width: 700px; margin-top: 12px; color: var(--muted); font-size: 14px; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .project {
+      grid-column: span 4;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+      transition: .35s;
+    }
+    .project::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), color-mix(in srgb, var(--blue) 18%, transparent), transparent 72%);
+      transition: opacity .25s;
+    }
+    .project > * { position: relative; z-index: 1; }
+    .project:hover::before { opacity: 1; }
+    .project.featured { grid-column: span 7; background: var(--blue); color: #fff; }
+    .project.featured:nth-child(2) { grid-column: span 5; background: var(--acid); color: #14241f; }
+    .project:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 color-mix(in srgb, var(--blue) 22%, transparent); }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .project-art {
+      height: 176px;
+      margin: 22px 0;
+      border: 1px solid rgba(30,35,55,.10);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--art-bg, var(--accent-soft));
+      transition: transform .4s, box-shadow .4s;
+    }
+    .project-art svg { width: 100%; height: 100%; display: block; }
+    .project:hover .project-art { transform: scale(1.015); box-shadow: 0 12px 28px rgba(20,25,45,.12); }
+    .art-pos { --art-bg: #e9e7ff; }
+    .art-delivery { --art-bg: #e1f7ee; }
+    .art-calendar { --art-bg: #e7efff; }
+    .art-pet { --art-bg: #fff0e8; }
+    .art-queue { --art-bg: #e8edf7; }
+    .art-panel { fill: var(--art-panel, #fff); }
+    .art-surface { fill: var(--art-muted, #f0f1f6); }
+    .art-stroke { stroke: var(--art-stroke, #d5d8e2); }
+    .art-text { fill: var(--art-text, #414657); }
+    .art-muted { fill: #9aa0b1; }
+    .art-purple { fill: var(--blue); }
+    .art-green { fill: var(--acid); }
+    .art-orange { fill: var(--orange); }
+    .art-route { fill: none; stroke: var(--blue); stroke-width: 3; stroke-dasharray: 6 6; animation: routeDash 8s linear infinite; }
+    @keyframes routeDash { to { stroke-dashoffset: -48; } }
+    .art-pulse { transform-box: fill-box; transform-origin: center; animation: artPulse 2.8s ease-in-out infinite; }
+    @keyframes artPulse { 50% { transform: scale(1.08); } }
+    .dark .project-art { border-color: rgba(255,255,255,.1); }
+    .dark .art-pos { --art-bg: #292541; }
+    .dark .art-delivery { --art-bg: #1d352f; }
+    .dark .art-calendar { --art-bg: #202b44; }
+    .dark .art-pet { --art-bg: #3a2a27; }
+    .dark .art-queue { --art-bg: #252b39; }
+    .dark .art-panel { --art-panel: #191b25; }
+    .dark .art-surface { --art-muted: #292d3a; }
+    .dark .art-stroke { --art-stroke: #424757; }
+    .dark .art-text { --art-text: #e3e5ee; }
+    .project h3 { font-family: "Sora", sans-serif; font-size: 27px; line-height: 1.15; letter-spacing: -.8px; }
+    .project p { max-width: 560px; margin-top: 12px; font-size: 13px; opacity: .76; }
+    .project-tags { display: flex; gap: 6px; margin-top: auto; padding-top: 16px; flex-wrap: wrap; }
+    .project-tags span { padding: 5px 8px; border: 1px solid currentColor; border-radius: 20px; font-size: 9px; transition: background .2s, color .2s; }
+    .project-tags span:hover { background: var(--acid); color: var(--ink); border-color: var(--acid); }
+    .projects-intro { max-width: 470px; margin: -22px 0 28px 150px; color: var(--muted); font-size: 13px; }
+
+    .education-layout { margin-left: 150px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); }
+    .education-block { min-height: 230px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .education-block + .education-block { border-left: 1px solid var(--ink); }
+    .education-block small { font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--muted); }
+    .education-block h3 { max-width: 420px; font-family: "Sora", sans-serif; font-size: 30px; line-height: 1.15; }
+    .education-block p { color: var(--muted); font-size: 13px; }
+
+    .contact-section { padding-bottom: 40px; }
+    .contact-block {
+      --contact-muted: rgba(255,255,255,.66);
+      min-height: 460px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      grid-template-rows: auto 1fr auto;
+      align-items: start;
+      gap: 20px 40px;
+      padding: 42px;
+      background: var(--ink);
+      color: var(--paper);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-block::before {
+      content: "↗";
+      position: absolute;
+      right: 250px;
+      top: -102px;
+      color: color-mix(in srgb, var(--blue) 20%, transparent);
+      font-family: "Sora", sans-serif;
+      font-size: 420px;
+      line-height: 1;
+      pointer-events: none;
+      transition: transform .6s;
+    }
+    .contact-block:hover::before { transform: translate(10px, -8px) rotate(5deg); }
+    .contact-block .section-no { color: var(--contact-muted); grid-column: 1 / -1; }
+    .contact-block h2 {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(54px, 7vw, 88px);
+      line-height: .88;
+      letter-spacing: -5px;
+    }
+    .contact-message { position: relative; z-index: 1; }
+    .contact-intro { max-width: 390px; margin-top: 20px; color: var(--contact-muted); font-size: 13px; }
+    .contact-details { position: relative; z-index: 1; align-self: center; }
+    .contact-label { display: block; margin-bottom: 12px; color: var(--contact-muted); font-family: "IBM Plex Mono", monospace; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .contact-email { display: inline-block; margin-bottom: 20px; font-family: "Sora", sans-serif; font-size: clamp(19px, 2vw, 26px); border-bottom: 1px solid var(--acid); }
+    .contact-footer { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+    .contact-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .contact-links a {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 13px;
+      border: 1px solid rgba(127,127,127,.42);
+      font-size: 11px;
+      transition: .25s;
+    }
+    .contact-links a:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+    .location { color: var(--contact-muted); font-family: "IBM Plex Mono", monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+
+    footer { padding: 28px 0; }
+    .footer-row { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s cubic-bezier(.2,.75,.25,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    body.dark {
+      --ink: #f1f2f7;
+      --paper: #111319;
+      --paper-2: #1d202a;
+      --acid: #7de2be;
+      --orange: #ffb18e;
+      --blue: #a9a4ff;
+      --accent-soft: rgba(169,164,255,.13);
+      --line: rgba(241,242,247,.15);
+      --muted: #a5a8b6;
+      color-scheme: dark;
+    }
+    body.dark .topbar { background: rgba(17,19,25,.88); }
+    body.dark .hero-card { border-color: var(--ink); }
+    body.dark .profile-mark { background: var(--ink); color: var(--paper); }
+    body.dark .project.featured { color: #171923; }
+    body.dark .timeline { border-color: var(--ink); }
+    body.dark .skills-table { border-color: var(--ink); }
+    body.dark .contact-block { --contact-muted: rgba(0,0,0,.64); background: var(--ink); color: var(--paper); }
+    body.dark .button-primary:hover,
+    body.dark .button-secondary:hover,
+    body.dark .round-button:hover { color: #171923; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; align-items: start; }
+      .hero-card { width: min(420px, 100%); justify-self: end; }
+      .about-layout, .skills-table, .education-layout { margin-left: 150px; }
+      .about-layout { grid-template-columns: 1fr; }
+      .project.featured { grid-column: span 12; }
+      .project { grid-column: span 6; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(calc(100% - 32px), var(--max)); }
+      .topbar, nav { height: 64px; }
+      .brand-name { display: none; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 16px;
+        right: 16px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 11px; }
+      .menu-button { display: block; }
+      .hero { padding-top: 108px; gap: 38px; }
+      .hero h1 { font-size: clamp(66px, 19vw, 92px); letter-spacing: -5px; }
+      .hero h1 .line-two { margin-left: 8%; }
+      .hero-bottom { grid-template-columns: 1fr; }
+      .hero-index { display: none; }
+      .hero-copy { font-size: 16px; }
+      .hero-card { width: 100%; height: 410px; }
+      .code-orbit { width: 275px; height: 275px; left: calc(50% - 137px); top: 58px; }
+      .code-orbit::before, .code-orbit::after { top: 112px; }
+      .profile-mark { width: 180px; height: 180px; font-size: 76px; }
+      section { padding: 78px 0; }
+      .section-head { grid-template-columns: 55px 1fr; gap: 10px; }
+      .section-head h2 { font-size: 54px; letter-spacing: -3px; }
+      .about-layout, .skills-table, .education-layout { margin-left: 65px; }
+      .about-layout { grid-template-columns: 1fr; }
+      .projects-intro { margin: -22px 0 24px 65px; }
+      .about-text { font-size: 28px; }
+      .skill-row { grid-template-columns: 50px 1fr 40px; min-height: 88px; }
+      .skill-row p { display: none; }
+      .skill-row h3 { font-size: 22px; }
+      .experience-layout { grid-template-columns: 55px 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .timeline-copy h3 { font-size: 26px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project, .project.featured { grid-column: 1; }
+      .education-layout { grid-template-columns: 1fr; }
+      .education-block + .education-block { border-left: 0; border-top: 1px solid var(--ink); }
+      .contact-block { padding: 26px 22px; min-height: 500px; grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; }
+      .contact-block h2 { font-size: 52px; letter-spacing: -3px; }
+      .contact-message, .contact-details, .contact-footer { grid-column: 1; }
+      .contact-details { align-self: start; }
+      .contact-footer { align-items: start; flex-direction: column; }
+      .footer-row { gap: 12px; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="Mayank Surati home">
+        <span class="brand-monogram">MS</span>
+        <span class="brand-name">Mayank Surati</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Expertise</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="round-button" id="theme" type="button" aria-label="Switch to dark theme" aria-pressed="false">◐</button>
+        <button class="round-button menu-button" id="menu" type="button" aria-label="Open menu">+</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <header class="container hero" id="home">
+      <div class="hero-main reveal">
+        <span class="availability"><i></i> Available for opportunities</span>
+        <h1>Mayank <span class="line-two">Surati.</span></h1>
+        <div class="hero-bottom">
+          <span class="hero-index">01 / 05<br>Backend Engineering</span>
+          <div>
+            <p class="hero-copy">PHP Laravel developer building resilient APIs, thoughtful integrations, and high-performance systems for real-world products.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#projects">Selected work <span>↗</span></a>
+              <a class="button button-secondary" href="#contact">Let’s talk <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <div class="code-orbit"></div>
+        <div class="profile-mark">MS</div>
+        <div class="card-caption"><span>Laravel / PHP</span><span>Surat, IN</span></div>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-no">01 / PROFILE</span>
+          <h2>Reliable code.<br>Real outcomes.</h2>
+        </div>
+        <div class="about-layout">
+          <p class="about-text reveal">Backend software engineer with 5+ years of experience designing scalable applications, RESTful APIs, third-party integrations, and optimized MySQL systems.</p>
+          <aside class="about-aside reveal">
+            <p>I specialize in Laravel architecture, authentication, webhooks, queues, scheduled jobs and production support. My work spans POS, delivery, data warehouse and appointment platforms.</p>
+            <div class="stats">
+              <div class="stat"><strong>5+</strong><span>Years experience</span></div>
+              <div class="stat"><strong>API</strong><span>Integration focus</span></div>
+              <div class="stat"><strong>2018</strong><span>B.Tech graduate</span></div>
+              <div class="stat"><strong>4</strong><span>Core languages</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-no">02 / EXPERTISE</span>
+          <h2>Tools for serious systems.</h2>
+        </div>
+        <div class="skills-table reveal">
+          <article class="skill-row"><span class="skill-id">01</span><h3>PHP & Laravel</h3><p>MVC / APIs / AUTH / QUEUES / JOBS</p><span class="skill-arrow">↗</span></article>
+          <article class="skill-row"><span class="skill-id">02</span><h3>MySQL & Data</h3><p>SCHEMA / QUERY / OPTIMIZATION</p><span class="skill-arrow">↗</span></article>
+          <article class="skill-row"><span class="skill-id">03</span><h3>API Integrations</h3><p>FOODICS / DELIVERECT / WEBHOOKS</p><span class="skill-arrow">↗</span></article>
+          <article class="skill-row"><span class="skill-id">04</span><h3>Frontend Development</h3><p>JS / JQUERY / AJAX / HTML / CSS</p><span class="skill-arrow">↗</span></article>
+          <article class="skill-row"><span class="skill-id">05</span><h3>Cloud & Operations</h3><p>GIT / REDIS / AWS / DATADOG</p><span class="skill-arrow">↗</span></article>
+          <article class="skill-row"><span class="skill-id">06</span><h3>React & AI</h3><p>REACTJS / CLAUDE / CHATGPT / GEMINI</p><span class="skill-arrow">↗</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-no">03 / JOURNEY</span>
+          <h2>Where I’ve made<br>an impact.</h2>
+        </div>
+        <div class="experience-layout">
+          <span class="experience-label reveal">Professional experience</span>
+          <div class="timeline reveal">
+            <article class="timeline-item"><span class="timeline-date">2020 — 2026<br>UPayments</span><div class="timeline-copy"><h3>Software Engineer</h3><p>Developed enterprise PHP and Laravel applications, RESTful APIs and third-party integrations. Optimized MySQL databases, improved performance and delivered scalable business solutions.</p></div></article>
+            <article class="timeline-item"><span class="timeline-date">2020 — 2020<br>Doyenhub</span><div class="timeline-copy"><h3>Software Developer</h3><p>Built scalable software applications and collaborated with cross-functional teams to deliver projects within deadlines.</p></div></article>
+            <article class="timeline-item"><span class="timeline-date">2019 — 2019<br>Vaid Infotech</span><div class="timeline-copy"><h3>Laravel Developer</h3><p>Enhanced products, categories and promo codes. Optimized database queries, automated email notifications and integrated Facebook and Google APIs.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-no">04 / WORK</span>
+          <h2>Selected systems.</h2>
+        </div>
+        <p class="projects-intro reveal">A closer look at integrations and backend workflows built to keep products, orders, and teams in sync.</p>
+        <div class="projects-grid">
+          <article class="project featured reveal">
+            <div class="project-top"><span>01 / POS INTEGRATION</span><span>Laravel · REST</span></div>
+            <div class="project-art art-pos" aria-hidden="true">
+              <svg viewBox="0 0 640 220" role="presentation">
+                <rect class="art-panel art-stroke" x="30" y="24" width="580" height="172" rx="14" stroke-width="1"/>
+                <circle class="art-purple" cx="52" cy="44" r="5"/><circle class="art-orange" cx="68" cy="44" r="5"/><circle class="art-green" cx="84" cy="44" r="5"/>
+                <rect class="art-surface" x="48" y="64" width="250" height="110" rx="9"/>
+                <rect class="art-muted" x="64" y="80" width="42" height="42" rx="8"/>
+                <path d="M75 101h20M85 91v20" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+                <rect class="art-text" x="119" y="83" width="104" height="7" rx="3.5"/>
+                <rect class="art-muted" x="119" y="98" width="72" height="5" rx="2.5"/>
+                <rect class="art-green" x="119" y="113" width="56" height="17" rx="8"/>
+                <rect class="art-text" x="64" y="144" width="190" height="5" rx="2.5" opacity=".22"/>
+                <path class="art-route" d="M300 118h44"/>
+                <circle class="art-purple art-pulse" cx="322" cy="118" r="7"/>
+                <rect class="art-panel art-stroke" x="350" y="64" width="242" height="110" rx="9" stroke-width="1"/>
+                <text class="art-muted" x="368" y="86" font-size="9" font-family="sans-serif">ORDER TOTAL</text>
+                <text class="art-text" x="368" y="113" font-size="20" font-weight="700" font-family="sans-serif">AED 128.50</text>
+                <rect class="art-surface" x="368" y="128" width="98" height="24" rx="6"/>
+                <text class="art-text" x="380" y="144" font-size="9" font-family="sans-serif">SYNCED</text>
+                <circle class="art-green" cx="453" cy="140" r="4"/>
+              </svg>
+            </div>
+            <h3>Foodics POS & Deliverect</h3>
+            <p>Order synchronization, product mapping, webhook processing and integration-specific rounding calculations.</p>
+            <div class="project-tags"><span>REST API</span><span>Webhooks</span><span>PHP</span></div>
+          </article>
+          <article class="project featured reveal">
+            <div class="project-top"><span>02 / DELIVERY NETWORK</span><span>API · DATA</span></div>
+            <div class="project-art art-delivery" aria-hidden="true">
+              <svg viewBox="0 0 640 220" role="presentation">
+                <path d="M22 46h596M22 91h596M22 136h596M22 181h596M85 20v180M155 20v180M225 20v180M295 20v180M365 20v180M435 20v180" stroke="var(--art-stroke)" stroke-width="1" opacity=".55"/>
+                <path class="art-route" d="M112 144c46-4 49-70 108-66s72 57 128 40 77-59 132-37"/>
+                <circle class="art-panel art-stroke" cx="113" cy="144" r="17" stroke-width="2"/>
+                <circle class="art-green" cx="113" cy="144" r="6"/>
+                <circle class="art-panel art-stroke" cx="348" cy="118" r="17" stroke-width="2"/>
+                <circle class="art-purple" cx="348" cy="118" r="6"/>
+                <circle class="art-panel art-stroke art-pulse" cx="480" cy="81" r="20" stroke-width="2"/>
+                <path d="M474 81l5 5 9-11" fill="none" stroke="var(--acid)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect class="art-panel art-stroke" x="446" y="140" width="154" height="55" rx="9" stroke-width="1"/>
+                <rect class="art-green" x="460" y="153" width="27" height="27" rx="7"/>
+                <path d="M467 166h13M473.5 159.5v13" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                <rect class="art-text" x="496" y="154" width="83" height="6" rx="3"/>
+                <rect class="art-muted" x="496" y="167" width="58" height="5" rx="2.5"/>
+                <rect class="art-orange" x="558" y="168" width="25" height="6" rx="3"/>
+              </svg>
+            </div>
+            <h3>Verdi · AllowMENA · Wiyak</h3>
+            <p>Automated order synchronization, retry mechanisms, reporting, troubleshooting and production support.</p>
+            <div class="project-tags"><span>Integrations</span><span>Retries</span><span>Support</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span>03 / HEALTHCARE</span><span>Laravel</span></div>
+            <div class="project-art art-calendar" aria-hidden="true">
+              <svg viewBox="0 0 640 220" role="presentation">
+                <rect class="art-panel art-stroke" x="92" y="20" width="456" height="180" rx="13" stroke-width="1"/>
+                <rect class="art-blue" x="92" y="20" width="456" height="44" rx="13"/>
+                <path d="M92 52h456v12H92z" fill="var(--blue)"/>
+                <circle cx="117" cy="42" r="5" fill="#fff" opacity=".85"/>
+                <rect x="134" y="38" width="102" height="7" rx="3.5" fill="#fff" opacity=".85"/>
+                <text x="116" y="87" class="art-text" font-size="10" font-family="sans-serif" font-weight="700">MON, 18</text>
+                <text x="226" y="87" class="art-text" font-size="10" font-family="sans-serif" font-weight="700">TUE, 19</text>
+                <text x="336" y="87" class="art-text" font-size="10" font-family="sans-serif" font-weight="700">WED, 20</text>
+                <text x="446" y="87" class="art-text" font-size="10" font-family="sans-serif" font-weight="700">THU, 21</text>
+                <rect class="art-surface" x="112" y="99" width="90" height="29" rx="6"/>
+                <rect class="art-surface" x="222" y="99" width="90" height="29" rx="6"/>
+                <rect class="art-purple" x="332" y="99" width="90" height="29" rx="6"/>
+                <rect class="art-surface" x="442" y="99" width="90" height="29" rx="6"/>
+                <rect class="art-surface" x="112" y="139" width="90" height="29" rx="6"/>
+                <rect class="art-green" x="222" y="139" width="90" height="29" rx="6"/>
+                <rect class="art-surface" x="332" y="139" width="90" height="29" rx="6"/>
+                <rect class="art-orange" x="442" y="139" width="90" height="29" rx="6"/>
+                <text x="348" y="118" fill="#fff" font-size="9" font-family="sans-serif">10:30 booked</text>
+              </svg>
+            </div>
+            <h3>Appointment Management</h3>
+            <p>Availability, booking, notes, rescheduling, cancellation and duplicate prevention.</p>
+            <div class="project-tags"><span>MySQL</span><span>Queues</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span>04 / PET SERVICES</span><span>Laravel</span></div>
+            <div class="project-art art-pet" aria-hidden="true">
+              <svg viewBox="0 0 640 220" role="presentation">
+                <rect class="art-panel art-stroke" x="76" y="22" width="488" height="176" rx="14" stroke-width="1"/>
+                <rect class="art-surface" x="94" y="40" width="146" height="140" rx="10"/>
+                <circle class="art-orange" cx="167" cy="105" r="42" opacity=".22"/>
+                <ellipse class="art-orange" cx="167" cy="117" rx="16" ry="13"/>
+                <ellipse class="art-orange" cx="147" cy="96" rx="8" ry="10" transform="rotate(-25 147 96)"/>
+                <ellipse class="art-orange" cx="162" cy="88" rx="8" ry="10"/>
+                <ellipse class="art-orange" cx="177" cy="89" rx="8" ry="10"/>
+                <ellipse class="art-orange" cx="190" cy="99" rx="8" ry="10" transform="rotate(25 190 99)"/>
+                <text class="art-muted" x="119" y="163" font-size="9" font-family="sans-serif">PET PROFILE</text>
+                <rect class="art-surface" x="258" y="40" width="288" height="64" rx="10"/>
+                <rect class="art-green" x="274" y="55" width="36" height="36" rx="9"/>
+                <path d="M283 74c2-9 13-9 16 0M291 67v14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                <rect class="art-text" x="324" y="57" width="118" height="7" rx="3.5"/>
+                <rect class="art-muted" x="324" y="72" width="82" height="5" rx="2.5"/>
+                <rect class="art-panel art-stroke" x="258" y="116" width="134" height="64" rx="10" stroke-width="1"/>
+                <rect class="art-panel art-stroke" x="402" y="116" width="144" height="64" rx="10" stroke-width="1"/>
+                <circle class="art-purple" cx="281" cy="139" r="8"/>
+                <circle class="art-orange" cx="425" cy="139" r="8"/>
+                <rect class="art-muted" x="275" y="156" width="92" height="5" rx="2.5"/>
+                <rect class="art-muted" x="419" y="156" width="102" height="5" rx="2.5"/>
+              </svg>
+            </div>
+            <h3>ZuePet Platform</h3>
+            <p>Pet commerce with grooming, daycare, park and appointment booking workflows.</p>
+            <div class="project-tags"><span>PHP</span><span>Scheduling</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span>05 / BACKGROUND JOBS</span><span>Automation</span></div>
+            <div class="project-art art-queue" aria-hidden="true">
+              <svg viewBox="0 0 640 220" role="presentation">
+                <rect class="art-panel art-stroke" x="42" y="24" width="556" height="172" rx="14" stroke-width="1"/>
+                <text class="art-muted" x="64" y="51" font-size="9" font-family="sans-serif">QUEUE WORKER</text>
+                <rect class="art-purple" x="64" y="69" width="119" height="92" rx="9"/>
+                <text x="82" y="103" fill="#fff" font-size="10" font-family="sans-serif" font-weight="700">JOB QUEUE</text>
+                <rect x="82" y="116" width="77" height="5" rx="2.5" fill="#fff" opacity=".45"/>
+                <rect x="82" y="129" width="54" height="5" rx="2.5" fill="#fff" opacity=".45"/>
+                <path class="art-route" d="M183 115h54M403 115h50"/>
+                <rect class="art-surface" x="244" y="70" width="152" height="38" rx="8"/>
+                <circle class="art-green" cx="262" cy="89" r="6"/>
+                <text class="art-text" x="277" y="92" font-size="9" font-family="sans-serif">Invoice export</text>
+                <rect class="art-surface" x="244" y="119" width="152" height="38" rx="8"/>
+                <circle class="art-orange" cx="262" cy="138" r="6"/>
+                <text class="art-text" x="277" y="141" font-size="9" font-family="sans-serif">Email delivery</text>
+                <rect class="art-panel art-stroke" x="454" y="69" width="119" height="92" rx="9" stroke-width="1"/>
+                <circle class="art-green art-pulse" cx="513" cy="101" r="13"/>
+                <path d="M507 101l4 4 8-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text class="art-text" x="483" y="135" font-size="9" font-family="sans-serif">PROCESSED</text>
+              </svg>
+            </div>
+            <h3>Jobs & Processing</h3>
+            <p>Invoice, email and export jobs with scheduled notifications and background processing.</p>
+            <div class="project-tags"><span>Queues</span><span>Cron</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-no">05 / FOUNDATION</span>
+          <h2>Education & language.</h2>
+        </div>
+        <div class="education-layout reveal">
+          <article class="education-block"><small>2018 / DEGREE</small><h3>Bachelor of Technology — Uka Tarsadia University</h3><p>Bardoli, Gujarat</p></article>
+          <article class="education-block"><small>LANGUAGES</small><h3>English · Hindi · Gujarati</h3><p>Professional communication and client collaboration</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-block reveal">
+          <span class="section-no">06 / CONTACT</span>
+          <div class="contact-message">
+            <h2>Have a system to build?</h2>
+            <p class="contact-intro">I’m open to backend engineering opportunities and thoughtful collaborations. Let’s talk about what you’re working on.</p>
+          </div>
+          <div class="contact-details">
+            <span class="contact-label">Start a conversation</span>
+            <a class="contact-email" href="mailto:mayanksurati56@gmail.com">mayanksurati56@gmail.com ↗</a>
+            <div class="contact-links">
+              <a href="tel:+918980854241">Call Mayank ↗</a>
+              <a href="https://www.linkedin.com/in/mayank-surati-5470a3145/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+          </div>
+          <div class="contact-footer">
+            <span class="location">Surat, Gujarat, India</span>
+            <span class="location">PHP · Laravel · API Engineering</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© <span id="year"></span> Mayank Surati</span>
+      <span>PHP · Laravel · APIs · Integrations</span>
+    </div>
+  </footer>
+
+  <script>
+    const menu = document.getElementById("menu");
+    const navLinks = document.getElementById("nav-links");
+    menu.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    const themeButton = document.getElementById("theme");
+    if (localStorage.getItem("portfolio-theme") === "dark") document.body.classList.add("dark");
+    const updateThemeButton = () => {
+      const isDark = document.body.classList.contains("dark");
+      themeButton.textContent = isDark ? "☼" : "◐";
+      themeButton.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#111319" : "#f5f6fb";
+    };
+    updateThemeButton();
+    themeButton.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("portfolio-theme", document.body.classList.contains("dark") ? "dark" : "light");
+      updateThemeButton();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll(".project").forEach(card => {
+        card.addEventListener("pointermove", event => {
+          const bounds = card.getBoundingClientRect();
+          card.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
+          card.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.removeProperty("--pointer-x");
+          card.style.removeProperty("--pointer-y");
+        });
+      });
+    }
+
+    const sections = document.querySelectorAll("section[id], header[id]");
+    const links = document.querySelectorAll(".nav-links a");
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: "-35% 0px -55%", threshold: 0 });
+    sections.forEach(section => sectionObserver.observe(section));
+  </script>
+</body>
+</html>
