@@ -4,16 +4,36 @@ import { experience } from '../data/profile.js'
 
 export default function Experience() {
   return (
-    <Section id="experience" title="Professional experience">
-      <ol className="space-y-10 border-l border-line">
+    <Section id="experience" number="03" label="JOURNEY" title="Where I’ve made an impact.">
+      <ol className="divide-y divide-line border-y border-line">
         {experience.map((job, i) => (
-          <li key={i} className="relative pl-7">
-            <span aria-hidden="true" className="absolute -left-[7px] top-1.5 size-3.5 rounded-full border-2 border-accent bg-bg" />
-            <Reveal>
-              <p className="text-sm text-warm">{job.dates}</p>
-              <h3 className="mt-1 text-xl font-bold">{job.role}</h3>
-              <p className="text-muted">{job.company}</p>
-              <ul className="mt-3 max-w-2xl list-disc space-y-1 pl-5">{job.points.map((p, j) => <li key={j}>{p}</li>)}</ul>
+          <li key={`${job.company}-${i}`} className="py-8 sm:py-10">
+            <Reveal className="grid gap-4 md:grid-cols-[220px_1fr] md:gap-8">
+              <div className="space-y-1 font-mono text-xs">
+                <p className="font-medium text-accent">{job.dates}</p>
+                <p className="text-sm font-semibold text-ink">{job.company}</p>
+                {job.location && <p className="text-muted">{job.location}</p>}
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-bold tracking-tight">{job.role}</h3>
+                {job.summary && (
+                  <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
+                    {job.summary}
+                  </p>
+                )}
+                <ul className="mt-4 max-w-2xl space-y-2 text-sm leading-relaxed text-ink/90">
+                  {job.points.map((point, j) => (
+                    <li key={j} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </Reveal>
           </li>
         ))}

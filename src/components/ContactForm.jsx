@@ -37,22 +37,69 @@ export default function ContactForm() {
     const Tag = props.rows ? 'textarea' : 'input'
     return (
       <div>
-        <label htmlFor={name} className="mb-1 block text-sm font-medium">{label}</label>
-        <Tag id={name} name={name} value={values[name]} onChange={change} className="field" required
-          aria-invalid={Boolean(errors[name])} aria-describedby={errors[name] ? `${name}-error` : undefined} {...props} />
-        {errors[name] && <p id={`${name}-error`} className="mt-1 text-sm text-warm">{errors[name]}</p>}
+        <label htmlFor={name} className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">
+          {label}
+        </label>
+        <Tag
+          id={name}
+          name={name}
+          value={values[name]}
+          onChange={change}
+          className="field"
+          required
+          aria-invalid={Boolean(errors[name])}
+          aria-describedby={errors[name] ? `${name}-error` : undefined}
+          {...props}
+        />
+        {errors[name] && (
+          <p id={`${name}-error`} className="mt-1 text-xs text-warm">
+            {errors[name]}
+          </p>
+        )}
       </div>
     )
   }
 
   return (
-    <form noValidate onSubmit={submit} className="space-y-4 rounded-2xl border border-line bg-surface p-6">
-      {field('name', 'Name', { autoComplete: 'name', maxLength: 100 })}
-      {field('email', 'Email', { type: 'email', autoComplete: 'email', maxLength: 150 })}
-      {field('message', 'Message', { rows: 5, maxLength: 3000 })}
-      <input type="text" name="website" value={values.website} onChange={change} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <Button type="submit" variant="primary" icon={Send} disabled={status.busy}>Send message</Button>
-      <p role="status" className="text-sm text-muted">{status.text}</p>
+    <form
+      noValidate
+      onSubmit={submit}
+      className="space-y-4 rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-7"
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
+        {field('name', 'Name', { autoComplete: 'name', maxLength: 100, placeholder: 'Your name' })}
+        {field('email', 'Email', {
+          type: 'email',
+          autoComplete: 'email',
+          maxLength: 150,
+          placeholder: 'you@company.com',
+        })}
+      </div>
+      {field('message', 'Message', {
+        rows: 5,
+        maxLength: 3000,
+        placeholder: 'Tell me about your role, integration challenge, or project…',
+      })}
+      <input
+        type="text"
+        name="website"
+        value={values.website}
+        onChange={change}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
+      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+        <Button type="submit" variant="primary" icon={Send} disabled={status.busy} className="w-full sm:w-auto">
+          Send message
+        </Button>
+        {status.text && (
+          <p role="status" className="text-xs text-muted">
+            {status.text}
+          </p>
+        )}
+      </div>
     </form>
   )
 }
